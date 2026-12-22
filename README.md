@@ -182,7 +182,7 @@ Wraps Bulma's file upload element.
 ### Components
 
 #### `Modal`
-Card-style modal with header, body, and footer slots. Toggled by adding/removing `.is-active` on the wrapper. Close buttons use `data-modal-close`.
+Card-style modal dialog with header, body, and footer slots. Open it with `data-modal-open="<id>"` on any element, or by adding `.is-active` to it. Elements with `data-modal-close`, the background and Escape close it.
 
 | Prop | Type |
 |------|------|
@@ -199,9 +199,7 @@ Card-style modal with header, body, and footer slots. Toggled by adding/removing
 </Modal>
 
 <!-- Open it from anywhere -->
-<Button onclick="document.getElementById('confirm-modal').classList.add('is-active')">
-  Delete
-</Button>
+<Button data-modal-open="confirm-modal">Delete</Button>
 ```
 
 #### `Card`

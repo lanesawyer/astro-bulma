@@ -1,4 +1,12 @@
 ---
+/**
+ * Bulma card-style modal dialog.
+ *
+ * Open it with a <Button data-modal-open="my-modal">, or by adding
+ * `.is-active` to it. Anything with `data-modal-close` closes it, as do the
+ * background and Escape. Focus moves into the dialog, stays there while it
+ * is open, and goes back to where it was.
+ */
 import Button from "../elements/Button.astro";
 
 interface Props {
@@ -7,14 +15,28 @@ interface Props {
 }
 
 const { id, title } = Astro.props;
+const titleId = `${id}-title`;
 ---
 
-<div class="modal" id={id}>
+<div
+  class="modal"
+  id={id}
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby={titleId}
+>
   <div class="modal-background"></div>
-  <div class="modal-card">
+  <div class="modal-card" tabindex="-1">
     <header class="modal-card-head">
-      <p class="modal-card-title">{title}</p>
-      <button class="delete" aria-label="close" data-modal-close></button>
+      <p class="modal-card-title" id={titleId}>
+        {title}
+      </p>
+      <button
+        type="button"
+        class="delete"
+        aria-label="close"
+        data-modal-close
+      ></button>
     </header>
     <section class="modal-card-body">
       <slot />
@@ -31,13 +53,89 @@ const { id, title } = Astro.props;
 
 <script>
   // Runs once (Astro deduplicates module scripts). Handles all modals globally.
+  const DIALOG = '.modal[role="dialog"]';
+  const FOCUSABLE = [
+    "a[href]",
+    "button:not([disabled])",
+    'input:not([disabled]):not([type="hidden"])',
+    "select:not([disabled])",
+    "textarea:not([disabled])",
+    "summary",
+    '[tabindex]:not([tabindex^="-"])',
+  ].join();
+
+  /** What had the focus before each open modal. */
+  const openers = new WeakMap<Element, HTMLElement | null>();
+  let lastFocusOutside: HTMLElement | null = null;
+
   document.addEventListener("click", (e) => {
     const target = e.target as HTMLElement;
-    if (
-      target.hasAttribute("data-modal-close") ||
-      target.classList.contains("modal-background")
-    ) {
+    if (target.closest("[data-modal-close], .modal-background")) {
       target.closest(".modal")?.classList.remove("is-active");
     }
+    const opens =
+      target.closest<HTMLElement>("[data-modal-open]")?.dataset.modalOpen;
+    if (opens) document.getElementById(opens)?.classList.add("is-active");
+  });
+
+  document.addEventListener("focusin", (e) => {
+    const target = e.target as HTMLElement;
+    if (!target.closest(".modal.is-active")) lastFocusOutside = target;
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.isComposing) return;
+    const modal = [
+      ...document.querySelectorAll<HTMLElement>(`${DIALOG}.is-active`),
+    ].at(-1);
+    if (!modal) return;
+
+    if (e.key === "Escape") {
+      // Closes the way a click outside does, so a page that listens for that
+      // click hears about both.
+      modal.querySelector<HTMLElement>(".modal-background")?.click();
+    } else if (e.key === "Tab") {
+      const stops = [...modal.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+        (el) => el.getClientRects().length > 0,
+      );
+      const active = document.activeElement as HTMLElement;
+      const at = stops.indexOf(active);
+      const leaving = e.shiftKey ? at <= 0 : at === stops.length - 1;
+      if (leaving || !modal.contains(active)) {
+        e.preventDefault();
+        stops.at(e.shiftKey ? -1 : 0)?.focus();
+      }
+    }
+  });
+
+  // Pages open and close modals by changing the class themselves, so the focus
+  // follows the class rather than the click handler above.
+  new MutationObserver((mutations) => {
+    for (const { target, oldValue } of mutations) {
+      const modal = target as HTMLElement;
+      if (!modal.matches?.(DIALOG)) continue;
+      const isOpen = modal.classList.contains("is-active");
+      const wasOpen = !!oldValue?.split(/\s+/).includes("is-active");
+      if (isOpen === wasOpen) continue;
+
+      const active = document.activeElement as HTMLElement | null;
+      const hasFocus = modal.contains(active);
+      if (isOpen) {
+        // The page may already have focused a field inside it.
+        openers.set(modal, hasFocus ? lastFocusOutside : active);
+        if (!hasFocus) {
+          (
+            modal.querySelector<HTMLElement>("[autofocus]") ??
+            modal.querySelector<HTMLElement>(".modal-card")
+          )?.focus();
+        }
+      } else if (hasFocus || active === document.body) {
+        openers.get(modal)?.focus();
+      }
+    }
+  }).observe(document.documentElement, {
+    subtree: true,
+    attributeFilter: ["class"],
+    attributeOldValue: true,
   });
 </script>
