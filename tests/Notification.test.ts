@@ -17,6 +17,14 @@ describe("Notification", () => {
     expect(html).toContain("Heads up");
   });
 
+  it("has a labelled dismiss button with no inline handler, only when dismissible", async () => {
+    const html = await render({ dismissible: true });
+    // A button without a type would submit a form around the notification.
+    expect(html).toMatch(/<button type="button" class="delete" aria-label="Dismiss"/);
+    expect(html).not.toContain("onclick");
+    expect(await render({})).not.toContain("<button");
+  });
+
   it("passes extra attributes to the root element", async () => {
     const html = await render({ id: "error", role: "alert", "data-kind": "auth" });
     expect(html).toMatch(/<div class="notification" id="error" role="alert" data-kind="auth"/);
