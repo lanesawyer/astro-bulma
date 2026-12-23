@@ -39,10 +39,18 @@ const navClasses = ["tabs", size && `is-${size}`, boxed && "is-boxed"]
 
 <div class={className}>
   <div class={navClasses} data-tabs-nav>
-    <ul>
+    <ul role="tablist">
       {tabs.map((tab, i) => (
-        <li class={i === 0 ? "is-active" : ""} data-tab-id={tab.id}>
-          <a>
+        <li
+          class={i === 0 ? "is-active" : ""}
+          data-tab-id={tab.id}
+          role="presentation"
+        >
+          <a
+            role="tab"
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+          >
             {tab.label}
             {tab.count !== undefined && (
               <Tag rounded class="ml-2">
@@ -59,6 +67,8 @@ const navClasses = ["tabs", size && `is-${size}`, boxed && "is-boxed"]
 </div>
 
 <script>
+  let tabCount = 0;
+
   function initTabs() {
     document.querySelectorAll<HTMLElement>("[data-tabs-nav]").forEach((nav) => {
       if (nav.dataset.tabsBound) return;
@@ -74,7 +84,12 @@ const navClasses = ["tabs", size && `is-${size}`, boxed && "is-boxed"]
 
       function activate(id: string) {
         items.forEach((li) => {
-          li.classList.toggle("is-active", li.dataset.tabId === id);
+          const active = li.dataset.tabId === id;
+          li.classList.toggle("is-active", active);
+          const tab = li.querySelector("a");
+          tab?.setAttribute("aria-selected", String(active));
+          // One stop for the Tab key; the arrow keys move between tabs.
+          if (tab) tab.tabIndex = active ? 0 : -1;
         });
         panels.forEach((panel) => {
           panel.hidden = panel.dataset.tabPanel !== id;
@@ -85,10 +100,37 @@ const navClasses = ["tabs", size && `is-${size}`, boxed && "is-boxed"]
       const firstId = items[0]?.dataset.tabId;
       if (firstId) activate(firstId);
 
-      items.forEach((li) => {
-        li.querySelector("a")?.addEventListener("click", () => {
-          const id = li.dataset.tabId;
-          if (id) activate(id);
+      items.forEach((li, i) => {
+        const tab = li.querySelector("a");
+        const id = li.dataset.tabId;
+        if (!tab || !id) return;
+
+        const panel = [...panels].find((p) => p.dataset.tabPanel === id);
+        if (panel) {
+          const n = ++tabCount;
+          tab.id ||= `tab-${n}`;
+          panel.id ||= `tab-panel-${n}`;
+          panel.setAttribute("role", "tabpanel");
+          panel.setAttribute("aria-labelledby", tab.id);
+          tab.setAttribute("aria-controls", panel.id);
+        }
+
+        tab.addEventListener("click", () => activate(id));
+        tab.addEventListener("keydown", (e) => {
+          const last = items.length - 1;
+          const next = {
+            ArrowRight: i === last ? 0 : i + 1,
+            ArrowLeft: i === 0 ? last : i - 1,
+            Home: 0,
+            End: last,
+            Enter: i,
+            " ": i,
+          }[e.key];
+          if (next === undefined) return;
+          e.preventDefault();
+          const target = items[next].querySelector("a");
+          target?.click();
+          target?.focus();
         });
       });
     });
