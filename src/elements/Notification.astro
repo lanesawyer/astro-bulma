@@ -21,7 +21,24 @@ const classes = [
 
 <div class={classes} {...rest}>
   {dismissible && (
-    <button class="delete" onclick="this.parentElement.remove()" />
+    <button
+      type="button"
+      class="delete"
+      aria-label="Dismiss"
+      data-notification-dismiss
+    ></button>
   )}
   <slot />
 </div>
+
+<script>
+  // Runs once (Astro deduplicates module scripts). Delegated so it works
+  // without <ClientRouter>, survives navigations, and needs no inline
+  // handler, which a Content Security Policy would block.
+  document.addEventListener("click", (e) => {
+    (e.target as HTMLElement)
+      .closest("[data-notification-dismiss]")
+      ?.closest(".notification")
+      ?.remove();
+  });
+</script>
