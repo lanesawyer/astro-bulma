@@ -18,7 +18,7 @@
 interface Props {
   /** input name attribute (required) */
   name: string;
-  /** input id; defaults to name */
+  /** input id; none by default, since checkboxes in a group share a name */
   id?: string;
   /** Label text shown next to the checkbox */
   label?: string;
@@ -38,7 +38,7 @@ interface Props {
 
 const {
   name,
-  id = name,
+  id,
   label,
   value,
   checked,
