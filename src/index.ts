@@ -44,6 +44,7 @@ export { default as SingleColumnLayout } from './layouts/SingleColumnLayout.astr
 // Components
 export { default as Breadcrumb } from './components/Breadcrumb.astro';
 export { default as Card } from './components/Card.astro';
+export { default as CopyButton } from './components/CopyButton.astro';
 export { default as Dropdown } from './components/Dropdown.astro';
 export { default as Menu } from './components/Menu.astro';
 export { default as MenuItem } from './components/MenuItem.astro';

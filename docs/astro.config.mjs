@@ -139,6 +139,11 @@ export default defineConfig({
           items: [
             { label: "Breadcrumb", slug: "components/breadcrumb" },
             { label: "Card", slug: "components/card" },
+            {
+              label: "CopyButton",
+              slug: "components/copybutton",
+              badge: { text: "Extra", variant: "success" },
+            },
             { label: "Dropdown", slug: "components/dropdown" },
             { label: "Menu", slug: "components/menu" },
             { label: "Message", slug: "components/message" },

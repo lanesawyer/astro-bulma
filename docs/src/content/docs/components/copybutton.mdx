@@ -1,0 +1,60 @@
+---
+title: CopyButton
+description: A button that copies text to the clipboard.
+---
+
+import Preview from "../../../components/Preview.astro";
+import CopyButton from "astro-bulma/components/CopyButton.astro";
+
+The `CopyButton` component is a [`Button`](/astro-bulma/elements/button/) that copies its `value` to the clipboard. It then shows whether that worked for two seconds, and screen readers announce it. It isn't part of Bulma.
+
+Browsers only allow copying on a secure page, so it needs https (or localhost). Anywhere else it shows `failedLabel`.
+
+## Basic example
+
+<Preview>
+  <CopyButton value="https://example.com/invite/abc" />
+</Preview>
+
+```astro
+<CopyButton value="https://example.com/invite/abc" />
+```
+
+## Label and style
+
+The slot replaces the label, and it takes the color, size and other style props of `Button`:
+
+<Preview>
+  <CopyButton value="ABC123" color="info" size="small" copiedLabel="Code copied">
+    Copy code
+  </CopyButton>
+</Preview>
+
+```astro
+<CopyButton value="ABC123" color="info" size="small" copiedLabel="Code copied">
+  Copy code
+</CopyButton>
+```
+
+## Several on a page
+
+Give each one an `aria-label` that says what it copies:
+
+<Preview>
+  <CopyButton value="ABC123" aria-label="Copy the invite code" />
+  <CopyButton value="https://example.com" aria-label="Copy the link" />
+</Preview>
+
+```astro
+<CopyButton value="ABC123" aria-label="Copy the invite code" />
+<CopyButton value="https://example.com" aria-label="Copy the link" />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string` | required | The text to copy. |
+| `copiedLabel` | `string` | `"Copied"` | Shown once the text is copied. |
+| `failedLabel` | `string` | `"Couldn't copy"` | Shown when the browser refuses. |
+| `...` | `*` | — | The style props of `Button`, and any other HTML `button` attributes. |
