@@ -1,0 +1,84 @@
+---
+title: Buttons
+description: Lay out a list of buttons with even spacing.
+---
+
+import Preview from "../../../components/Preview.astro";
+import Button from "astro-bulma/elements/Button.astro";
+import Buttons from "astro-bulma/elements/Buttons.astro";
+
+The `Buttons` component renders Bulma's [list of buttons](https://bulma.io/documentation/elements/button/#list-of-buttons). The buttons are evenly spaced and wrap onto more lines when they run out of room.
+
+## Basic example
+
+<Preview>
+  <Buttons>
+    <Button color="primary">Save</Button>
+    <Button>Cancel</Button>
+  </Buttons>
+</Preview>
+
+```astro
+<Buttons>
+  <Button color="primary">Save</Button>
+  <Button>Cancel</Button>
+</Buttons>
+```
+
+## Sizes
+
+<Preview>
+  <Buttons size="small">
+    <Button color="primary">Save</Button>
+    <Button>Cancel</Button>
+  </Buttons>
+</Preview>
+
+```astro
+<Buttons size="small">
+  <Button color="primary">Save</Button>
+  <Button>Cancel</Button>
+</Buttons>
+```
+
+## Alignment
+
+<Preview>
+  <Buttons align="centered">
+    <Button color="primary">Save</Button>
+    <Button>Cancel</Button>
+  </Buttons>
+</Preview>
+
+```astro
+<Buttons align="centered">
+  <Button color="primary">Save</Button>
+  <Button>Cancel</Button>
+</Buttons>
+```
+
+## Attached
+
+<Preview>
+  <Buttons addons>
+    <Button color="primary">Save</Button>
+    <Button>Cancel</Button>
+  </Buttons>
+</Preview>
+
+```astro
+<Buttons addons>
+  <Button color="primary">Save</Button>
+  <Button>Cancel</Button>
+</Buttons>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `"small"` \| `"medium"` \| `"large"` | — | Size of every button in the group. |
+| `align` | `"centered"` \| `"right"` | left | Where the group sits. |
+| `addons` | `boolean` | — | Attaches the buttons to each other. |
+| `class` | `string` | — | Extra CSS classes on the `div.buttons`. |
+| `...` | `*` | — | Any other HTML `div` attributes. |

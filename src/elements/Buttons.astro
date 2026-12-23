@@ -1,0 +1,38 @@
+---
+/**
+ * Buttons component following the Bulma spec for lists of buttons.
+ * https://bulma.io/documentation/elements/button/#list-of-buttons
+ *
+ * Usage:
+ *   <Buttons size="small">
+ *     <Button color="primary">Save</Button>
+ *     <Button>Cancel</Button>
+ *   </Buttons>
+ */
+type Props = {
+  /** Size of every button in the group */
+  size?: "small" | "medium" | "large";
+  /** Defaults to the left */
+  align?: "centered" | "right";
+  /** Attach the buttons to each other */
+  addons?: boolean;
+  class?: string;
+  [key: string]: unknown;
+};
+
+const { size, align, addons, class: className, ...rest } = Astro.props;
+
+const classes = [
+  "buttons",
+  size && `are-${size}`,
+  align && `is-${align}`,
+  addons && "has-addons",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<div class={classes} {...rest}>
+  <slot />
+</div>

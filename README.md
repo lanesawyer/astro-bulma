@@ -89,6 +89,23 @@ Wraps Font Awesome icons in Bulma's `.icon` span. Props:
 <Tag color="danger" light rounded>Error</Tag>
 ```
 
+#### `Buttons` and `Tags`
+Lay out a list of `Button`s or `Tag`s. Both take `size` (`"medium" | "large"`, and `"small"` for `Buttons`), `align` (`"centered" | "right"`) and `addons` (`boolean`).
+
+```astro
+<Buttons size="small" align="right">
+  <Button color="primary">Save</Button>
+  <Button>Cancel</Button>
+</Buttons>
+```
+
+#### `IconText`
+An icon with text beside it. Takes `icon`, `variant`, `size` and `color` like `Icon`.
+
+```astro
+<IconText icon="fa-calendar">March 1</IconText>
+```
+
 #### `Notification`
 
 | Prop | Type |

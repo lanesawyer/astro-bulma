@@ -1,0 +1,35 @@
+---
+/**
+ * IconText component: an icon with text beside it, following the Bulma spec.
+ * https://bulma.io/documentation/elements/icon/#icon-text
+ *
+ * Usage:
+ *   <IconText icon="fa-calendar">March 1</IconText>
+ *   <IconText icon="fa-github" variant="fab">GitHub</IconText>
+ */
+import type { ComponentProps } from "astro/types";
+import Icon from "./Icon.astro";
+
+type IconProps = ComponentProps<typeof Icon>;
+
+type Props = {
+  /** Font Awesome icon name, as for Icon */
+  icon: string;
+  variant?: IconProps["variant"];
+  /** Size of the icon */
+  size?: IconProps["size"];
+  /** Color of the icon only. For both, put a has-text-* class on the component */
+  color?: string;
+  class?: string;
+  [key: string]: unknown;
+};
+
+const { icon, variant, size, color, class: className, ...rest } = Astro.props;
+---
+
+<span class={["icon-text", className].filter(Boolean).join(" ")} {...rest}>
+  <Icon icon={icon} variant={variant} size={size} color={color} />
+  <span>
+    <slot />
+  </span>
+</span>
