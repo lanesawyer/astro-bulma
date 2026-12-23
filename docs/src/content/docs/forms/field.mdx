@@ -5,26 +5,49 @@ description: A generic field wrapper for composing custom form layouts.
 
 import Preview from "../../../components/Preview.astro";
 import Field from "astro-bulma/forms/Field.astro";
+import Control from "astro-bulma/forms/Control.astro";
 import TextInput from "astro-bulma/forms/TextInput.astro";
 import Button from "astro-bulma/elements/Button.astro";
 
-The `Field` component renders Bulma's [generic field wrapper](https://bulma.io/documentation/form/general/) for building custom form layouts. Form components like `TextInput` and `Select` already wrap themselves in a field — reach for `Field` when you need grouped controls, addons, horizontal layouts, or a shared label over custom content. Pair it with the `standalone` prop on form components, wrapping each control in a `div.control`.
+The `Field` component renders Bulma's [generic field wrapper](https://bulma.io/documentation/form/general/) for building custom form layouts. Form components like `TextInput` and `Select` already wrap themselves in a field — reach for `Field` when you need grouped controls, addons, horizontal layouts, or a shared label over custom content. Pair it with the `standalone` prop on form components, wrapping each control in a [`Control`](/astro-bulma/forms/control/).
 
 ## With label and help
 
 <Preview>
   <Field label="Username" for="username" help="Only letters and numbers.">
-    <div class="control">
+    <Control>
       <TextInput name="username" standalone />
-    </div>
+    </Control>
   </Field>
 </Preview>
 
 ```astro
 <Field label="Username" for="username" help="Only letters and numbers.">
-  <div class="control">
+  <Control>
     <TextInput name="username" standalone />
-  </div>
+  </Control>
+</Field>
+```
+
+### Label with markup
+
+Use the `label` slot when the label is more than plain text:
+
+<Preview>
+  <Field for="bio">
+    <Fragment slot="label">Bio <em>(optional)</em></Fragment>
+    <Control>
+      <TextInput name="bio" standalone />
+    </Control>
+  </Field>
+</Preview>
+
+```astro
+<Field for="bio">
+  <Fragment slot="label">Bio <em>(optional)</em></Fragment>
+  <Control>
+    <TextInput name="bio" standalone />
+  </Control>
 </Field>
 ```
 
@@ -34,23 +57,23 @@ The `Field` component renders Bulma's [generic field wrapper](https://bulma.io/d
 
 <Preview>
   <Field addons>
-    <div class="control is-expanded">
+    <Control expanded>
       <TextInput name="q" placeholder="Find a repository" standalone />
-    </div>
-    <div class="control">
+    </Control>
+    <Control>
       <Button color="info">Search</Button>
-    </div>
+    </Control>
   </Field>
 </Preview>
 
 ```astro
 <Field addons>
-  <div class="control is-expanded">
+  <Control expanded>
     <TextInput name="q" placeholder="Find a repository" standalone />
-  </div>
-  <div class="control">
+  </Control>
+  <Control>
     <Button color="info">Search</Button>
-  </div>
+  </Control>
 </Field>
 ```
 
@@ -60,23 +83,23 @@ The `Field` component renders Bulma's [generic field wrapper](https://bulma.io/d
 
 <Preview>
   <Field grouped>
-    <div class="control">
+    <Control>
       <Button color="primary">Submit</Button>
-    </div>
-    <div class="control">
+    </Control>
+    <Control>
       <Button>Cancel</Button>
-    </div>
+    </Control>
   </Field>
 </Preview>
 
 ```astro
 <Field grouped>
-  <div class="control">
+  <Control>
     <Button color="primary">Submit</Button>
-  </div>
-  <div class="control">
+  </Control>
+  <Control>
     <Button>Cancel</Button>
-  </div>
+  </Control>
 </Field>
 ```
 

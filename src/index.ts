@@ -18,6 +18,7 @@ export { default as Title } from './elements/Title.astro';
 
 // Forms
 export { default as Checkbox } from './forms/Checkbox.astro';
+export { default as Control } from './forms/Control.astro';
 export { default as Field } from './forms/Field.astro';
 export { default as FileInput } from './forms/FileInput.astro';
 export { default as Radio } from './forms/Radio.astro';
