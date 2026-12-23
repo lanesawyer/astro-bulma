@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.7.0] - 2026-12-23
+
+### Bug Fixes
+- **notification**: Dismiss without an inline handler (#33) ([`81d3079`](https://github.com/lanesawyer/astro-bulma/commit/81d3079c5afbd00ffb0badbd4e00eb9cd5b13760))
+- **checkbox**: Don't use the name as the default id (#34) ([`61f4409`](https://github.com/lanesawyer/astro-bulma/commit/61f440913761bc36af5778a354ce4f95e118f4d4))
+
+
+### Features
+- **modal**: Make it a keyboard-friendly dialog (#35) ([`48042e2`](https://github.com/lanesawyer/astro-bulma/commit/48042e29f644b7a928b05a48f048ec8e57889c5e))
+- **tabs**: Support the keyboard and screen readers (#36) ([`63cc1d1`](https://github.com/lanesawyer/astro-bulma/commit/63cc1d14de00155101e72f41685af00865f25eea))
+
+
 ## [0.6.0] - 2026-10-17
 
 ### Features
