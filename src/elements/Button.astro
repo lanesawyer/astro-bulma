@@ -9,10 +9,13 @@ type SharedProps = {
     | "link"
     | "light"
     | "white";
-  size?: "small" | "large";
+  size?: "small" | "medium" | "large";
   fullwidth?: boolean;
   outlined?: boolean;
   light?: boolean;
+  rounded?: boolean;
+  /** Show a spinner in place of the content. Add `disabled` to block another click. */
+  loading?: boolean;
   title?: string;
   id?: string;
   class?: string;
@@ -48,6 +51,8 @@ const {
   fullwidth,
   outlined,
   light,
+  rounded,
+  loading,
   type = "button",
   form,
   disabled,
@@ -66,6 +71,8 @@ const classes = [
   fullwidth && "is-fullwidth",
   outlined && "is-outlined",
   light && "is-light",
+  rounded && "is-rounded",
+  loading && "is-loading",
   className,
 ]
   .filter(Boolean)
@@ -80,6 +87,7 @@ const classes = [
     rel={rel}
     title={title}
     id={id}
+    aria-busy={loading ? "true" : undefined}
     {...rest}
   >
     <slot />
@@ -92,6 +100,7 @@ const classes = [
     disabled={disabled}
     title={title}
     id={id}
+    aria-busy={loading ? "true" : undefined}
     {...rest}
   >
     <slot />
