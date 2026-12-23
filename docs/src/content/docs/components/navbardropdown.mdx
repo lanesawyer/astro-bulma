@@ -1,0 +1,122 @@
+---
+title: NavbarDropdown
+description: A dropdown menu for the navbar.
+---
+
+import Preview from "../../../components/Preview.astro";
+import Navbar from "astro-bulma/components/Navbar.astro";
+import NavbarDropdown from "astro-bulma/components/NavbarDropdown.astro";
+import Icon from "astro-bulma/elements/Icon.astro";
+
+The `NavbarDropdown` component renders Bulma's [navbar dropdown menu](https://bulma.io/documentation/components/navbar/#dropdown-menu). It goes in the `start` or `end` slot of a [`Navbar`](/astro-bulma/components/navbar/).
+
+It ships no JavaScript. The menu opens on hover and when the keyboard focus moves into it. Below the Bulma desktop breakpoint, where the navbar collapses, the items are always listed under the label.
+
+## Basic example
+
+<Preview class="preview-tall">
+  <Navbar>
+    <NavbarDropdown slot="start" label="More">
+      <a class="navbar-item" href="#">About</a>
+      <a class="navbar-item" href="#">Jobs</a>
+      <hr class="navbar-divider" />
+      <a class="navbar-item" href="#">Contact</a>
+    </NavbarDropdown>
+  </Navbar>
+</Preview>
+
+```astro
+<Navbar>
+  <NavbarDropdown slot="start" label="More">
+    <a class="navbar-item" href="#">About</a>
+    <a class="navbar-item" href="#">Jobs</a>
+    <hr class="navbar-divider" />
+    <a class="navbar-item" href="#">Contact</a>
+  </NavbarDropdown>
+</Navbar>
+```
+
+## Label as a link
+
+By default the label only opens the menu. Pass `href` to make it a link as well:
+
+<Preview class="preview-tall">
+  <Navbar>
+    <NavbarDropdown slot="start" label="Docs" href="#">
+      <a class="navbar-item" href="#">Elements</a>
+      <a class="navbar-item" href="#">Forms</a>
+    </NavbarDropdown>
+  </Navbar>
+</Preview>
+
+```astro
+<Navbar>
+  <NavbarDropdown slot="start" label="Docs" href="#">
+    <a class="navbar-item" href="#">Elements</a>
+    <a class="navbar-item" href="#">Forms</a>
+  </NavbarDropdown>
+</Navbar>
+```
+
+## Label with markup
+
+Use the `label` slot when the label is more than plain text. Keep links and buttons out of it.
+
+<Preview class="preview-tall">
+  <Navbar>
+    <NavbarDropdown slot="start">
+      <Fragment slot="label">
+        <Icon icon="fa-user" />
+        <span>Account</span>
+      </Fragment>
+      <a class="navbar-item" href="#">Profile</a>
+    </NavbarDropdown>
+  </Navbar>
+</Preview>
+
+```astro
+<Navbar>
+  <NavbarDropdown slot="start">
+    <Fragment slot="label">
+      <Icon icon="fa-user" />
+      <span>Account</span>
+    </Fragment>
+    <a class="navbar-item" href="#">Profile</a>
+  </NavbarDropdown>
+</Navbar>
+```
+
+## Aligned to the right
+
+At the end of the navbar, `right` keeps the menu from running off the page:
+
+<Preview class="preview-tall">
+  <Navbar>
+    <NavbarDropdown slot="end" label="Account" right>
+      <a class="navbar-item" href="#">Notification settings</a>
+      <a class="navbar-item" href="#">Log out</a>
+    </NavbarDropdown>
+  </Navbar>
+</Preview>
+
+```astro
+<Navbar>
+  <NavbarDropdown slot="end" label="Account" right>
+    <a class="navbar-item" href="#">Notification settings</a>
+    <a class="navbar-item" href="#">Log out</a>
+  </NavbarDropdown>
+</Navbar>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` | — | Text of the label. Use the `label` slot for markup. |
+| `href` | `string` | — | Makes the label a link to this page. |
+| `right` | `boolean` | — | Aligns the menu with the right edge of the label. |
+| `up` | `boolean` | — | Opens the menu above the label, for a navbar at the bottom. |
+| `boxed` | `boolean` | — | Detaches the menu from the navbar. |
+| `arrowless` | `boolean` | — | Hides the arrow next to the label. |
+| `class` | `string` | — | Extra CSS classes on the `div.navbar-item`. |
+| `...` | `*` | — | Any other HTML `div` attributes. |

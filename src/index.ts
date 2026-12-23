@@ -52,6 +52,7 @@ export { default as MenuSection } from './components/MenuSection.astro';
 export { default as Message } from './components/Message.astro';
 export { default as Modal } from './components/Modal.astro';
 export { default as Navbar } from './components/Navbar.astro';
+export { default as NavbarDropdown } from './components/NavbarDropdown.astro';
 export { default as Pagination } from './components/Pagination.astro';
 export { default as Panel } from './components/Panel.astro';
 export { default as SidebarSearch } from './components/SidebarSearch.astro';

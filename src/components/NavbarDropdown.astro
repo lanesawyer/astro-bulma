@@ -1,0 +1,93 @@
+---
+/**
+ * A dropdown menu for the Navbar, following the Bulma spec.
+ * https://bulma.io/documentation/components/navbar/#dropdown-menu
+ *
+ * CSS only: it opens on hover and when the keyboard focus moves into it.
+ * Below the desktop breakpoint the items are always listed under the label.
+ *
+ *   <NavbarDropdown label="More">
+ *     <a class="navbar-item" href="/about">About</a>
+ *     <hr class="navbar-divider" />
+ *     <a class="navbar-item" href="/contact">Contact</a>
+ *   </NavbarDropdown>
+ *
+ * Use the "label" slot instead of the prop for a label with an icon or other
+ * markup. Keep it non-interactive, since it sits inside a button or link.
+ */
+interface Props {
+  label?: string;
+  /** Makes the label a link to this page; otherwise it only opens the menu */
+  href?: string;
+  /** .is-right — align the menu with the right edge of the label */
+  right?: boolean;
+  /** .has-dropdown-up — open the menu above the label */
+  up?: boolean;
+  /** .is-boxed — detach the menu from the navbar */
+  boxed?: boolean;
+  /** .is-arrowless — hide the arrow next to the label */
+  arrowless?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  label,
+  href,
+  right,
+  up,
+  boxed,
+  arrowless,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const classes = [
+  "navbar-item",
+  "has-dropdown",
+  up && "has-dropdown-up",
+  "is-hoverable",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+
+const linkClasses = ["navbar-link", arrowless && "is-arrowless"]
+  .filter(Boolean)
+  .join(" ");
+
+const menuClasses = [
+  "navbar-dropdown",
+  right && "is-right",
+  boxed && "is-boxed",
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<div class={classes} {...rest}>
+  {href ? (
+    <a class={linkClasses} href={href}>
+      <slot name="label">{label}</slot>
+    </a>
+  ) : (
+    <button type="button" class={linkClasses}>
+      <slot name="label">{label}</slot>
+    </button>
+  )}
+  <div class={menuClasses}>
+    <slot />
+  </div>
+</div>
+
+<style>
+  /* Bulma expects a link here, but one without an href can't be focused, which
+     would leave the menu closed to the keyboard. Make the button look the same. */
+  button.navbar-link {
+    width: 100%;
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+    text-align: start;
+  }
+</style>

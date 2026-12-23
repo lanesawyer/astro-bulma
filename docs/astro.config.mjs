@@ -144,6 +144,7 @@ export default defineConfig({
             { label: "Message", slug: "components/message" },
             { label: "Modal", slug: "components/modal" },
             { label: "Navbar", slug: "components/navbar" },
+            { label: "NavbarDropdown", slug: "components/navbardropdown" },
             { label: "Pagination", slug: "components/pagination" },
             { label: "Panel", slug: "components/panel" },
             { label: "Tabs", slug: "components/tabs" },
