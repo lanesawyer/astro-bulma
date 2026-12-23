@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.0] - 2026-12-23
+
+### Features
+- Add Buttons, Tags and IconText (#37) ([`d8b727c`](https://github.com/lanesawyer/astro-bulma/commit/d8b727cc75a3592e7f5e2a900dbab22818249aca))
+
+
 ## [0.7.0] - 2026-12-23
 
 ### Bug Fixes
