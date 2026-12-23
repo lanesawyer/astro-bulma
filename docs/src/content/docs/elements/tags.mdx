@@ -1,0 +1,86 @@
+---
+title: Tags
+description: Lay out a list of tags with even spacing.
+---
+
+import Preview from "../../../components/Preview.astro";
+import Tag from "astro-bulma/elements/Tag.astro";
+import Tags from "astro-bulma/elements/Tags.astro";
+
+The `Tags` component renders Bulma's [list of tags](https://bulma.io/documentation/elements/tag/#list-of-tags). The tags are evenly spaced and wrap onto more lines when they run out of room.
+
+## Basic example
+
+<Preview>
+  <Tags>
+    <Tag color="info">Alto</Tag>
+    <Tag>Tenor</Tag>
+  </Tags>
+</Preview>
+
+```astro
+<Tags>
+  <Tag color="info">Alto</Tag>
+  <Tag>Tenor</Tag>
+</Tags>
+```
+
+## Sizes
+
+<Preview>
+  <Tags size="medium">
+    <Tag color="info">Alto</Tag>
+    <Tag>Tenor</Tag>
+  </Tags>
+</Preview>
+
+```astro
+<Tags size="medium">
+  <Tag color="info">Alto</Tag>
+  <Tag>Tenor</Tag>
+</Tags>
+```
+
+Bulma has no small size for a list of tags, because small is a tag's normal size.
+
+## Alignment
+
+<Preview>
+  <Tags align="centered">
+    <Tag color="info">Alto</Tag>
+    <Tag>Tenor</Tag>
+  </Tags>
+</Preview>
+
+```astro
+<Tags align="centered">
+  <Tag color="info">Alto</Tag>
+  <Tag>Tenor</Tag>
+</Tags>
+```
+
+## Attached
+
+<Preview>
+  <Tags addons>
+    <Tag color="info">Alto</Tag>
+    <Tag>Tenor</Tag>
+  </Tags>
+</Preview>
+
+```astro
+<Tags addons>
+  <Tag color="info">Alto</Tag>
+  <Tag>Tenor</Tag>
+</Tags>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `"medium"` \| `"large"` | — | Size of every tag in the group. |
+| `align` | `"centered"` \| `"right"` | left | Where the group sits. |
+| `addons` | `boolean` | — | Attaches the tags to each other. |
+| `class` | `string` | — | Extra CSS classes on the `div.tags`. |
+| `...` | `*` | — | Any other HTML `div` attributes. |

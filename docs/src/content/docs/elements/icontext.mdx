@@ -1,0 +1,44 @@
+---
+title: IconText
+description: An icon with text beside it.
+---
+
+import Preview from "../../../components/Preview.astro";
+import IconText from "astro-bulma/elements/IconText.astro";
+
+The `IconText` component renders Bulma's [icon text](https://bulma.io/documentation/elements/icon/#icon-text): an icon lined up with the text beside it.
+
+## Basic example
+
+<Preview>
+  <IconText icon="fa-calendar">March 1</IconText>
+</Preview>
+
+```astro
+<IconText icon="fa-calendar">March 1</IconText>
+```
+
+## Colors
+
+<Preview>
+  <IconText icon="fa-check" color="success">Only the icon</IconText>
+  <IconText icon="fa-check" class="has-text-success">Icon and text</IconText>
+</Preview>
+
+```astro
+<IconText icon="fa-check" color="success">Only the icon</IconText>
+<IconText icon="fa-check" class="has-text-success">Icon and text</IconText>
+```
+
+Inside a `Button`, use an `Icon` and a `span` instead: the button already lines them up.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `icon` | `string` | — | **Required.** FA icon name, e.g. `"fa-calendar"`. |
+| `variant` | `"fas"` \| `"far"` \| `"fab"` \| `"fal"` \| `"fad"` | `"fas"` | Font Awesome variant prefix. |
+| `size` | `"small"` \| `"medium"` \| `"large"` | — | Size of the icon. |
+| `color` | `string` | — | Color of the icon only. |
+| `class` | `string` | — | Extra CSS classes on the `span.icon-text`. |
+| `...` | `*` | — | Any other HTML `span` attributes. |

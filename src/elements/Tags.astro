@@ -1,0 +1,38 @@
+---
+/**
+ * Tags component following the Bulma spec for lists of tags.
+ * https://bulma.io/documentation/elements/tag/#list-of-tags
+ *
+ * Usage:
+ *   <Tags>
+ *     <Tag color="info">Alto</Tag>
+ *     <Tag>Tenor</Tag>
+ *   </Tags>
+ */
+type Props = {
+  /** Size of every tag in the group */
+  size?: "medium" | "large";
+  /** Defaults to the left */
+  align?: "centered" | "right";
+  /** Attach the tags to each other */
+  addons?: boolean;
+  class?: string;
+  [key: string]: unknown;
+};
+
+const { size, align, addons, class: className, ...rest } = Astro.props;
+
+const classes = [
+  "tags",
+  size && `are-${size}`,
+  align && `is-${align}`,
+  addons && "has-addons",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<div class={classes} {...rest}>
+  <slot />
+</div>
