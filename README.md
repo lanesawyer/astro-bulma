@@ -245,6 +245,15 @@ Slots: `header`, `image`, `default` (content), `footer`. The `header`, `image`, 
 #### `Breadcrumb`
 Renders a `<nav class="breadcrumb">`. Pass items via the default slot.
 
+#### `NavbarDropdown`
+A menu for the `Navbar`, open on hover and to the keyboard without any JavaScript. Takes `label` (or a `label` slot), `href`, `right`, `up`, `boxed` and `arrowless`.
+
+```astro
+<NavbarDropdown slot="start" label="More">
+  <a class="navbar-item" href="/about">About</a>
+</NavbarDropdown>
+```
+
 #### `Message`
 Bulma message box with optional header slot.
 
