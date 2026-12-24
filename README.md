@@ -242,6 +242,13 @@ Slots: `header`, `image`, `default` (content), `footer`. The `header`, `image`, 
 </Card>
 ```
 
+#### `CopyButton`
+A `Button` that copies its `value` to the clipboard and says whether it worked. Also takes `copiedLabel`, `failedLabel` and the style props of `Button`.
+
+```astro
+<CopyButton value="https://example.com/invite/abc" color="info" size="small" />
+```
+
 #### `Breadcrumb`
 Renders a `<nav class="breadcrumb">`. Pass items via the default slot.
 

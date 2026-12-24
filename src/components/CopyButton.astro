@@ -1,0 +1,130 @@
+---
+/**
+ * A button that copies text to the clipboard, then says whether it worked.
+ *
+ *   <CopyButton value="https://example.com/invite/abc" />
+ *   <CopyButton value={code} color="info" size="small">Copy code</CopyButton>
+ *
+ * Takes the same props as Button. The result shows in the button for two
+ * seconds and is announced to screen readers. Copying needs a secure page
+ * (https or localhost).
+ */
+import type { ComponentProps } from "astro/types";
+import Button from "../elements/Button.astro";
+import Icon from "../elements/Icon.astro";
+
+type ButtonOptions = Pick<
+  ComponentProps<typeof Button>,
+  | "color"
+  | "size"
+  | "fullwidth"
+  | "outlined"
+  | "light"
+  | "disabled"
+  | "title"
+  | "id"
+  | "class"
+>;
+
+type Props = ButtonOptions & {
+  /** The text to copy */
+  value: string;
+  /** Shown once the text is copied */
+  copiedLabel?: string;
+  /** Shown when the browser refuses */
+  failedLabel?: string;
+  [key: string]: unknown;
+};
+
+const {
+  value,
+  copiedLabel = "Copied",
+  failedLabel = "Couldn't copy",
+  ...rest
+} = Astro.props;
+---
+
+<Button
+  {...rest}
+  type="button"
+  data-copy={value}
+  data-copy-done={copiedLabel}
+  data-copy-failed={failedLabel}
+>
+  <Icon icon="fa-copy" />
+  <span data-copy-label>
+    <slot>Copy</slot>
+  </span>
+  <span data-copy-result hidden></span>
+</Button>
+
+<style is:global>
+  /* For screen readers only */
+  #copy-button-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  // Runs once (Astro deduplicates module scripts). Delegated so it works
+  // without <ClientRouter> and survives navigations — same pattern as Modal.
+  const RESULT_MS = 2000;
+  const timers = new WeakMap<HTMLElement, number>();
+
+  function show(button: HTMLElement, result: "done" | "failed" | null) {
+    const icon = button.querySelector(".icon i");
+    icon?.classList.toggle("fa-copy", result === null);
+    icon?.classList.toggle("fa-check", result === "done");
+    icon?.classList.toggle("fa-times", result === "failed");
+
+    const text = result && button.getAttribute(`data-copy-${result}`);
+    const label = button.querySelector<HTMLElement>("[data-copy-label]");
+    const outcome = button.querySelector<HTMLElement>("[data-copy-result]");
+    if (label) label.hidden = !!text;
+    if (outcome) {
+      outcome.hidden = !text;
+      outcome.textContent = text;
+    }
+    return text ?? "";
+  }
+
+  // A change to a button's own text isn't announced, so say it in a live
+  // region. It has to be on the page before its text changes.
+  function announce(text: string) {
+    let region = document.getElementById("copy-button-status");
+    if (!region) {
+      region = document.createElement("div");
+      region.id = "copy-button-status";
+      region.setAttribute("role", "status");
+      document.body.append(region);
+    }
+    region.textContent = "";
+    window.setTimeout(() => (region.textContent = text), 100);
+  }
+
+  document.addEventListener("click", async (e) => {
+    const button = (e.target as HTMLElement).closest<HTMLElement>(
+      "button[data-copy]",
+    );
+    if (!button) return;
+
+    let result: "done" | "failed" = "done";
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy ?? "");
+    } catch {
+      result = "failed";
+    }
+    announce(show(button, result));
+    window.clearTimeout(timers.get(button));
+    timers.set(
+      button,
+      window.setTimeout(() => show(button, null), RESULT_MS),
+    );
+  });
+</script>
