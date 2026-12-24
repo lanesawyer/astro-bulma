@@ -70,18 +70,19 @@ const hasEnd = Astro.slots.has("end");
 <nav class={classes} role="navigation" aria-label={ariaLabel} {...rest}>
   <div class="navbar-brand">
     {hasBrand && <slot name="brand" />}
-    <a
-      role="button"
+    <button
+      type="button"
       class="navbar-burger"
       aria-label="menu"
       aria-expanded="false"
+      aria-controls={menuId}
       data-target={menuId}
     >
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
-    </a>
+    </button>
   </div>
 
   <div id={menuId} class="navbar-menu">
