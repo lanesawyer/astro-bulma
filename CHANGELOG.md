@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.0] - 2026-12-24
+
+### Features
+- **button**: Add loading, rounded and the medium size (#38) ([`b8112ad`](https://github.com/lanesawyer/astro-bulma/commit/b8112ad92231d8df5d9dcabb615b2eb0ab71fd5c))
+- **control**: Add Control, and a label slot on Field (#39) ([`5e0f04e`](https://github.com/lanesawyer/astro-bulma/commit/5e0f04eec5a3950ef916c4a2e91472cb81d784b9))
+- **navbar**: Add NavbarDropdown (#40) ([`d611cd9`](https://github.com/lanesawyer/astro-bulma/commit/d611cd9bd4580932ba5b74d7274a07e23349348b))
+- **copybutton**: Add CopyButton (#41) ([`777ef36`](https://github.com/lanesawyer/astro-bulma/commit/777ef360825a6a6192d7bc8c039db59fb0dcdc3b))
+
+
 ## [0.8.0] - 2026-12-23
 
 ### Features
