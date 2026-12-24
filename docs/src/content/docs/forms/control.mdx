@@ -1,0 +1,90 @@
+---
+title: Control
+description: Holds one control of a field.
+---
+
+import Preview from "../../../components/Preview.astro";
+import Control from "astro-bulma/forms/Control.astro";
+import Field from "astro-bulma/forms/Field.astro";
+import TextInput from "astro-bulma/forms/TextInput.astro";
+import Button from "astro-bulma/elements/Button.astro";
+
+The `Control` component renders Bulma's [form control](https://bulma.io/documentation/form/general/#form-control), the wrapper around each control of a [`Field`](/astro-bulma/forms/field/). Form components like `TextInput` and `Select` already bring their own, so you only need it for buttons and for components used with `standalone`.
+
+## Basic example
+
+<Preview>
+  <Field grouped>
+    <Control>
+      <Button color="primary">Submit</Button>
+    </Control>
+    <Control>
+      <Button>Cancel</Button>
+    </Control>
+  </Field>
+</Preview>
+
+```astro
+<Field grouped>
+  <Control>
+    <Button color="primary">Submit</Button>
+  </Control>
+  <Control>
+    <Button>Cancel</Button>
+  </Control>
+</Field>
+```
+
+## Expanded
+
+`expanded` takes up the room left in a grouped or addons field:
+
+<Preview>
+  <Field addons>
+    <Control expanded>
+      <TextInput name="q" placeholder="Find a repository" standalone />
+    </Control>
+    <Control>
+      <Button color="info">Search</Button>
+    </Control>
+  </Field>
+</Preview>
+
+```astro
+<Field addons>
+  <Control expanded>
+    <TextInput name="q" placeholder="Find a repository" standalone />
+  </Control>
+  <Control>
+    <Button color="info">Search</Button>
+  </Control>
+</Field>
+```
+
+## Loading
+
+<Preview>
+  <Field>
+    <Control loading>
+      <TextInput name="username" value="tutti" standalone />
+    </Control>
+  </Field>
+</Preview>
+
+```astro
+<Field>
+  <Control loading>
+    <TextInput name="username" value="tutti" standalone />
+  </Control>
+</Field>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `expanded` | `boolean` | — | Takes up the room left in a grouped or addons field. |
+| `loading` | `boolean` | — | Shows a spinner at the end of the control. |
+| `size` | `"small"` \| `"medium"` \| `"large"` | — | Size of the spinner; match it to the size of the input. |
+| `class` | `string` | — | Extra CSS classes on the `div.control`. |
+| `...` | `*` | — | Any other HTML `div` attributes. |

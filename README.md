@@ -46,10 +46,12 @@ Renders as `<button>` or `<a>` depending on whether `href` is set. Props:
 | `href` | `string` | — |
 | `type` | `"button" \| "submit" \| "reset"` | `"button"` |
 | `color` | `"primary" \| "danger" \| "warning" \| "info" \| "success" \| "link" \| "light" \| "white"` | — |
-| `size` | `"small" \| "large"` | — |
+| `size` | `"small" \| "medium" \| "large"` | — |
 | `fullwidth` | `boolean` | — |
 | `outlined` | `boolean` | — |
 | `light` | `boolean` | — |
+| `rounded` | `boolean` | — |
+| `loading` | `boolean` | — |
 | `disabled` | `boolean` | — |
 | `form` | `string` | — |
 
@@ -193,6 +195,16 @@ All form components handle Bulma's `field` / `label` / `control` wrapper automat
 
 #### `FileInput`
 Wraps Bulma's file upload element.
+
+#### `Field` and `Control`
+Build a field yourself: `grouped` or `addons` controls, or a shared `label` and `help` over custom content. Give each control `standalone` and wrap it in a `Control`, which takes `expanded` and `loading`.
+
+```astro
+<Field addons>
+  <Control expanded><TextInput name="q" standalone /></Control>
+  <Control><Button color="info">Search</Button></Control>
+</Field>
+```
 
 ---
 

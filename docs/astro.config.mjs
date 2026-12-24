@@ -132,6 +132,7 @@ export default defineConfig({
             { label: "Radio", slug: "forms/radio" },
             { label: "FileInput", slug: "forms/fileinput" },
             { label: "Field", slug: "forms/field" },
+            { label: "Control", slug: "forms/control" },
           ],
         },
         {
