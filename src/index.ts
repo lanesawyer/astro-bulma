@@ -18,6 +18,7 @@ export { default as Title } from './elements/Title.astro';
 
 // Forms
 export { default as Checkbox } from './forms/Checkbox.astro';
+export { default as Control } from './forms/Control.astro';
 export { default as Field } from './forms/Field.astro';
 export { default as FileInput } from './forms/FileInput.astro';
 export { default as Radio } from './forms/Radio.astro';
@@ -53,6 +54,7 @@ export { default as MenuSection } from './components/MenuSection.astro';
 export { default as Message } from './components/Message.astro';
 export { default as Modal } from './components/Modal.astro';
 export { default as Navbar } from './components/Navbar.astro';
+export { default as NavbarDropdown } from './components/NavbarDropdown.astro';
 export { default as Pagination } from './components/Pagination.astro';
 export { default as Panel } from './components/Panel.astro';
 export { default as SidebarSearch } from './components/SidebarSearch.astro';

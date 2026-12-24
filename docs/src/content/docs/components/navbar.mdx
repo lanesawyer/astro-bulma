@@ -45,20 +45,15 @@ menu — no extra setup required.
 
 ## Dropdowns
 
-Use Bulma's `navbar-item has-dropdown is-hoverable` markup inside any slot:
+Put a [`NavbarDropdown`](/astro-bulma/components/navbardropdown/) in any slot:
 
 ```astro
 <Navbar>
   <a slot="brand" class="navbar-item" href="/">Logo</a>
-  <Fragment slot="start">
-    <div class="navbar-item has-dropdown is-hoverable">
-      <a class="navbar-link">More</a>
-      <div class="navbar-dropdown">
-        <a class="navbar-item" href="/about">About</a>
-        <a class="navbar-item" href="/contact">Contact</a>
-      </div>
-    </div>
-  </Fragment>
+  <NavbarDropdown slot="start" label="More">
+    <a class="navbar-item" href="/about">About</a>
+    <a class="navbar-item" href="/contact">Contact</a>
+  </NavbarDropdown>
 </Navbar>
 ```
 

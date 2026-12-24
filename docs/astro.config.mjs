@@ -132,6 +132,7 @@ export default defineConfig({
             { label: "Radio", slug: "forms/radio" },
             { label: "FileInput", slug: "forms/fileinput" },
             { label: "Field", slug: "forms/field" },
+            { label: "Control", slug: "forms/control" },
           ],
         },
         {
@@ -149,6 +150,7 @@ export default defineConfig({
             { label: "Message", slug: "components/message" },
             { label: "Modal", slug: "components/modal" },
             { label: "Navbar", slug: "components/navbar" },
+            { label: "NavbarDropdown", slug: "components/navbardropdown" },
             { label: "Pagination", slug: "components/pagination" },
             { label: "Panel", slug: "components/panel" },
             { label: "Tabs", slug: "components/tabs" },

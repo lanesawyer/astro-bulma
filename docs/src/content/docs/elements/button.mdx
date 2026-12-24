@@ -46,6 +46,7 @@ The `Button` component renders either a `<button>` or an `<a>` element styled wi
   <div class="buttons is-centered">
     <Button size="small">Small</Button>
     <Button>Normal</Button>
+    <Button size="medium">Medium</Button>
     <Button size="large">Large</Button>
   </div>
 </Preview>
@@ -53,6 +54,7 @@ The `Button` component renders either a `<button>` or an `<a>` element styled wi
 ```astro
 <Button size="small">Small</Button>
 <Button>Normal</Button>
+<Button size="medium">Medium</Button>
 <Button size="large">Large</Button>
 ```
 
@@ -68,6 +70,28 @@ The `Button` component renders either a `<button>` or an `<a>` element styled wi
 ```astro
 <Button color="primary" outlined>Outlined</Button>
 <Button color="primary" light>Light</Button>
+```
+
+## Rounded
+
+<Preview>
+  <Button color="primary" rounded>Rounded</Button>
+</Preview>
+
+```astro
+<Button color="primary" rounded>Rounded</Button>
+```
+
+## Loading
+
+`loading` puts a spinner in place of the content and tells screen readers the button is busy. It blocks the mouse but not the keyboard, so add `disabled` when a second press would do harm.
+
+<Preview>
+  <Button color="primary" loading>Saving</Button>
+</Preview>
+
+```astro
+<Button color="primary" loading>Saving</Button>
 ```
 
 ## Full width
@@ -119,10 +143,12 @@ The `Button` component renders either a `<button>` or an `<a>` element styled wi
 | Prop        | Type                                                                 | Default    | Description                                           |
 |-------------|----------------------------------------------------------------------|------------|-------------------------------------------------------|
 | `color`     | `"primary"` \| `"danger"` \| `"warning"` \| `"info"` \| `"success"` \| `"link"` \| `"light"` \| `"white"` | — | Bulma color modifier. |
-| `size`      | `"small"` \| `"large"`                                              | —          | Size modifier.                                        |
+| `size`      | `"small"` \| `"medium"` \| `"large"`                               | —          | Size modifier.                                        |
 | `fullwidth` | `boolean`                                                            | —          | Stretches to full container width.                    |
 | `outlined`  | `boolean`                                                            | —          | Outlined (transparent background) style.              |
 | `light`     | `boolean`                                                            | —          | Light variant.                                        |
+| `rounded`   | `boolean`                                                            | —          | Fully rounded ends.                                   |
+| `loading`   | `boolean`                                                            | —          | Shows a spinner in place of the content.              |
 | `disabled`  | `boolean`                                                            | —          | Disables the button. Only valid without `href`.       |
 | `type`      | `"button"` \| `"submit"` \| `"reset"`                               | `"button"` | Button type. Only valid without `href`.               |
 | `form`      | `string`                                                             | —          | Associates with a `<form>` by id. Only without `href`.|
