@@ -46,10 +46,12 @@ Renders as `<button>` or `<a>` depending on whether `href` is set. Props:
 | `href` | `string` | — |
 | `type` | `"button" \| "submit" \| "reset"` | `"button"` |
 | `color` | `"primary" \| "danger" \| "warning" \| "info" \| "success" \| "link" \| "light" \| "white"` | — |
-| `size` | `"small" \| "large"` | — |
+| `size` | `"small" \| "medium" \| "large"` | — |
 | `fullwidth` | `boolean` | — |
 | `outlined` | `boolean` | — |
 | `light` | `boolean` | — |
+| `rounded` | `boolean` | — |
+| `loading` | `boolean` | — |
 | `disabled` | `boolean` | — |
 | `form` | `string` | — |
 
