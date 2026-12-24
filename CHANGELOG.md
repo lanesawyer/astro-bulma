@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.1] - 2026-12-24
+
+### Bug Fixes
+- **navbar**: Make the burger reachable from the keyboard (#43) ([`5f40549`](https://github.com/lanesawyer/astro-bulma/commit/5f40549bbca1483a810c0964e1c62d8b886158e2))
+- **checkbox,radio**: Keep the space between the box and its label (#44) ([`29905d2`](https://github.com/lanesawyer/astro-bulma/commit/29905d2404a9ba58c9ccad417882ef91b364c753))
+
+
 ## [0.9.0] - 2026-12-24
 
 ### Features
