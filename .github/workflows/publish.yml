@@ -7,6 +7,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
+      actions: write
       contents: write
       id-token: write
 
@@ -58,15 +59,41 @@ jobs:
           OUTPUT: CHANGELOG.md
           GITHUB_REPO: ${{ github.repository }}
 
-      - name: Commit and tag
+      # main only takes commits that have passed CI, so run it on a release branch first.
+      - name: Commit and run CI
         if: steps.pending.outputs.unpublished != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add CHANGELOG.md package.json
-          git commit -m "chore(release): ${{ steps.version.outputs.tag }}"
-          git tag ${{ steps.version.outputs.tag }} -m "Release ${{ steps.version.outputs.tag }}"
-          git push https://${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git main --follow-tags
+          git commit -m "chore(release): $TAG"
+          git push --force origin "HEAD:refs/heads/release/$TAG"
+          gh workflow run ci.yml --ref "release/$TAG"
+
+          SHA=$(git rev-parse HEAD)
+          for _ in $(seq 60); do
+            sleep 10
+            RESULT=$(gh run list --workflow ci.yml --commit "$SHA" --limit 1 --json status,conclusion,url --jq '.[] | "\(.status) \(.conclusion) \(.url)"')
+            echo "${RESULT:-waiting for CI to start}"
+            case "$RESULT" in
+              "completed success "*) exit 0 ;;
+              completed*) exit 1 ;;
+            esac
+          done
+          echo "CI didn't finish in time" && exit 1
+
+      # Atomic, so a refused push to main doesn't leave a tag behind.
+      - name: Push the release
+        if: steps.pending.outputs.unpublished != 'true'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          git tag "$TAG" -m "Release $TAG"
+          git push --atomic origin HEAD:refs/heads/main "refs/tags/$TAG"
+          git push origin --delete "release/$TAG"
 
       - name: Publish to npm
         run: pnpm publish --no-git-checks --provenance --access public
