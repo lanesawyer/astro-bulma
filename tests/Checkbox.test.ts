@@ -12,4 +12,9 @@ describe("Checkbox", () => {
     expect(await render({ name: "parts", value: "alto", label: "Alto" })).not.toContain("id=");
     expect(await render({ name: "agree", id: "agree-terms" })).toContain('id="agree-terms"');
   });
+
+  // Astro 7 drops the line break after the input, which left the label touching the box.
+  it("has a space between the box and its label", async () => {
+    expect(await render({ name: "agree", label: "I agree" })).toMatch(/<input[^>]*>\s+I agree/);
+  });
 });
