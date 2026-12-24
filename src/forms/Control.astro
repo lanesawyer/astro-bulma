@@ -1,0 +1,40 @@
+---
+/**
+ * Control component following the Bulma form control spec.
+ * https://bulma.io/documentation/form/general/#form-control
+ *
+ * Holds one control of a <Field>. Form components bring their own, so this
+ * is for buttons and for components used with `standalone`:
+ *
+ *   <Field addons>
+ *     <Control expanded><TextInput name="q" standalone /></Control>
+ *     <Control><Button color="info">Search</Button></Control>
+ *   </Field>
+ */
+interface Props {
+  /** .is-expanded — take up the room left in a grouped or addons field */
+  expanded?: boolean;
+  /** .is-loading — show a spinner at the end of the control */
+  loading?: boolean;
+  /** Size of the spinner; match it to the size of the input */
+  size?: "small" | "medium" | "large";
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { expanded, loading, size, class: className, ...rest } = Astro.props;
+
+const classes = [
+  "control",
+  expanded && "is-expanded",
+  loading && "is-loading",
+  size && `is-${size}`,
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<div class={classes} {...rest}>
+  <slot />
+</div>
